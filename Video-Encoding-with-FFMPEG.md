@@ -20,7 +20,7 @@ You can encode the video lossless using constant rate factor **crf = 0** The fas
 ### H.265 Encoding
 The H.265 encoding algorithm is the successor of H.264 encoding and it promises almost twice bandwidth reduction for achieving the same video quality. Unfortunately this is also related to much slower encoding process. There are currently two codecs available for H.265 and Kvazaar. x265 is by far more popular than Kvazaar.
 ##### x265 Encoding
-The syntax of the x265 command is exactly the same as the x264 command so you can refer to the above [section](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/video-encoding#h264-encoding "H264 Encoding Guide"). Usage:
+The syntax of the x265 command is exactly the same as the x264 command so you can refer to the above [section](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG#h264-encoding "H264 Encoding Guide"). Usage:
 ```
 ffmpeg -i <source> -c:v libx265 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
 
