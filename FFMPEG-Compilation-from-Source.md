@@ -6,10 +6,32 @@ Installation of the required packages for the compilation and some additional li
 ```
 sudo apt-get update
 sudo apt-get install \
-autoconf automake build-essential libopenjpeg5 fonts-dejavu-core fontconfig-config \
-i965-va-driver git libtool pkg-config texinfo nasm yasm libass-dev mesa-vdpau-drivers checkinstall \
-zlib1g-dev libxvidcore-dev libfontconfig1 cmake libsdl2-dev libopenjpeg-dev ladspa-sdk libsoxr-dev \
-libschroedinger-dev libspeex-dev -y
+autoconf \
+automake \
+build-essential \
+libopenjpeg5 \
+fonts-dejavu-core \
+fontconfig-config \
+i965-va-driver \
+git \
+libtool \
+pkg-config \
+texinfo \
+nasm \
+yasm \
+libass-dev \
+mesa-vdpau-drivers \
+checkinstall \
+zlib1g-dev \
+libxvidcore-dev \
+libfontconfig1 \
+cmake \
+libsdl2-dev \
+libopenjpeg-dev \
+ladspa-sdk \
+libsoxr-dev \
+libschroedinger-dev \
+libspeex-dev -y
 ```
 Note: Desktop users can install the ffplay and x11grab dependencies: libsdl1.2-dev libva-dev libvdpau-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev.
 
