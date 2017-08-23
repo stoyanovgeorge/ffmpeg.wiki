@@ -1,18 +1,18 @@
 # FFMPEG Guide
 
 ## How To:
-1. [Compile FFMPEG from source](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/compile-ffmpeg-from-source#ffmpeg-compilation-guide "FFMPEG Compilation from Source")
-2. [Cut Video](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/cut-video#how-to-cut-video-in-ffmpeg "How to Cut Video in FFMPEG")
-3. [Compare Video](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/compare-video#how-to-compare-video-in-ffmpeg "Video Comparison")
-4. [Concatenate Video Clips](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/concatenate-video-clips "Concatenate Video Clips")
-5. [Map Audio Channels](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/map-audio-channels "Map Audio Channels")
-# 6. Play Raw Video
-# 7. Encode Raw Video
-# 8. Burn Frame Rate Into the Picture
-9. [Video Encoding](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/video-encoding#video-encoding "Video Encoding")
-# 10. Encode Uncompressed Video
-11. [FFPROBE usage](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/ffprobe-usage#ffprobe-usage "FFPROBE Examples")
-12. [Additional Commands](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/additional-commands#list-of-additional-commands"Additional Commands")
+1. [Compile FFMPEG from source]("FFMPEG Compilation from Source")
+2. [Cut Video]("How to Cut Video in FFMPEG")
+3. [Compare Video]("Video Comparison")
+4. [Concatenate Video Clips]("Concatenate Video Clips")
+5. [Map Audio Channels]("Map Audio Channels")
+6. Play Raw Video
+7. Encode Raw Video
+8. Burn Frame Rate Into the Picture
+9. [Video Encoding]( "Video Encoding")
+10. Encode Uncompressed Video
+11. [FFPROBE usage]( "FFPROBE Examples")
+12. [Additional Commands]("Additional Commands")
 
 ### References:
 [Comparison of Video Codecs and Containers](http://download.das-werkstatt.com/pb/mthk/info/video/comparison_video_codecs_containers.html "Video Codecs Comparison")<br \>
