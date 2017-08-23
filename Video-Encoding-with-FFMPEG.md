@@ -1,0 +1,89 @@
+# Video Encoding
+There are many video codecs existing and in use in the real world. Here there are described only the most widely used codecs, which also provide good quality/bandwidth ration.
+### H.264 Encoding
+The H.264 is by far the most used codec nowadays and it is also known as MPEG-4 part 10 and it is broadly supported by most of the today's decoding devices. The syntax of the encoding command using ffmpeg is:
+```
+ffmpeg -i <source> -c:v libx264 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
+
+```
+where: <br>
+**-i** defines the path to the input video file<br>
+**-c:v libx264** - defines the codec used for encoding the video<br>
+**-an** - defines that the output should not have audio. For audio you can use also `-c:a copy` or encode the audio as well<br>
+**-preset** - defines the preset. The slower the preset the better the output video quality is but also the longer the encoding process takes. The possible presets are: **ultrafast**, **superfast**, **veryfast**, **faster**, **fast**, **medium**, **slow**, **slower**, **veryslow ** and **placebo**. The placebo preset helps at most ~1% compared to the veryslow preset at the cost of a much higher encoding time. It's diminishing returns: veryslow helps about 3% compared to the slower preset, slower helps about 5% compared to the slow preset, and slow helps about 5-10% compared to the medium preset.<br>
+**-crf** - defines the constant rate factor. This method allows the encoder to attempt to achieve a certain output quality for the whole file when output file size is of less importance. This provides maximum compression efficiency with a single pass. Each frame gets the bitrate it needs to keep the requested quality level. The downside is that you can't tell it to get a specific filesize or not go over a specific size or bitrate. The range of the quantizer scale is 0-51: where 0 is lossless, 23 is default, and 51 is worst possible. A lower value is a higher quality and a subjectively sane range is 18-28. Consider 18 to be visually lossless or nearly so: it should look the same or nearly the same as the input but it isn't technically lossless. The range is exponential, so increasing the CRF value +6 is roughly half the bitrate while -6 is roughly twice the bitrate. General usage is to choose the highest CRF value that still provides an acceptable quality. If the output looks good, then try a higher value and if it looks bad then choose a lower value.<br>
+**-pix_fmt** - defines the used pixel format. By default the pixel format is set to YUV 422 Progressive or yuv422p but you can also use different formats. <br><br>
+
+You can encode the video lossless using constant rate factor **crf = 0** The fastest way to encode it is using the ultrafast preset: `ffmpeg -i input -c:v libx264 -preset ultrafast -crf 0 output.mkv`and the preset which will provide you with the best compression is using the veryslow preset: `ffmpeg -i input -c:v libx264 -preset veryslow -crf 0 output.mkv`
+
+**Note**: For more information you can refer to [X264 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/H.264 "X264 Encoding Guide")
+### H.265 Encoding
+The H.265 encoding algorithm is the successor of H.264 encoding and it promises almost twice bandwidth reduction for achieving the same video quality. Unfortunately this is also related to much slower encoding process. There are currently two codecs available for H.265 and Kvazaar. x265 is by far more popular than Kvazaar.
+##### x265 Encoding
+The syntax of the x265 command is exactly the same as the x264 command so you can refer to the above [section](https://gitlab2.mx1.com/gstoyano/ffmpeg/wikis/video-encoding#h264-encoding "H264 Encoding Guide"). Usage:
+```
+ffmpeg -i <source> -c:v libx265 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
+
+```
+
+##### Kvazaar Encoding
+
+Kvayaar is an open-source HEVC encoder licensed under LGPLv2.1. Kvazaar is not yet finished and does not implement all the features of HEVC. Compression performance will increase as we add more coding tools. The syntax of kvazaar is very similar to x264 but you can also use the kvazaar encoder:
+
+```
+ffmpeg -i <input> -c:v libkvazaar -an -preset ultrafast -lossless -o <output>
+```
+where:<br>
+**-c:v libkvazaar** - defines the encoding library<br>
+**-an** - cuts the audio from the encoding <br>
+**-preset ultrafast** - defines the preset<br>
+**-lossless** - defines that we want to encode the video lossless, without losing any data<br>
+**-o** - sets the output path<br>
+You can also use the built-in kvazaar encoder stand alone. Here is an example command:
+
+```
+kvazaar -i <input> --input-res <width>x<height> --preset <preset> --gop xxx -n xxx --lossless --no-psnr -o <output>
+```
+where:<br>
+**-i <input>** - specifies the path to the input file<br>
+**--input-res <width>x<height>** - specifies the resolution in pixels of the input file <br>
+**--preset <preset>**  - defines the used preset. <br>
+**--gop xxx** - defines the GoP structure of the encoding. 0: disabled or X: B-frame pyramid of length X<br>
+**-n xxx** - specifies the number of frames to code<br>
+**--lossless** - specifies lossless encoding of the content <br>
+**--no-psnr** - disables the PSNR calculation <br>
+**-o <output>** - defines the path to the output file <br>
+
+### VP9 Encoding
+VP9 is an open and royalty free[1] video coding format developed by Google. VP9 is a successor to VP8 and competes with MPEG's High Efficiency Video Coding (HEVC/H.265).
+Usage:
+```
+ffmpeg -i <source> -c:v libvpx-vp9 -pass 1 -b:v 10000K -threads 8 -speed 4 -an <output.webm>
+
+```
+The command is very similar to x264 encoding the differences are: <br>
+**-c:v libvpx-vp9** - defines the used encoding library<br>
+**-pass** - defines a single pass encoding<br>
+**-b:v** - specifies the target bitrate of encoding. This parameter is completely optional.<br>
+**-threads** - defines the number of threads which to be allocated to the encoding process. Please note that the number of threads for Intel CPU's is 2 times the number of the CPU cores. So for examle if you have a quad core and you want to allocate all ressources to the encoding the number of threads should be 8.<br>
+**-speed 4** - tells VP9 to encode really fast, sacrificing quality. Useful to speed up the first pass. Speed 1 is a good speed vs. quality compromise. Produces output quality typically very close to speed 0, but usually encodes much faster.<br>
+
+**Note**: Please note that the recommended container of files encoded with VP9 is webm.
+
+### FFV1 Encoding
+
+
+### References:
+[Comparison of Video Codecs and Containers](http://download.das-werkstatt.com/pb/mthk/info/video/comparison_video_codecs_containers.html "Video Codecs Comparison")<br>
+[List of YUV Formats](http://www.fourcc.org/yuv.php "List of YUV Formats")<br>
+[Comparison of Container Formats](http://www.digitizationguidelines.gov/guidelines/video_reformatting_compare.html "Comparison of Container Formats")<br>
+[X264 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/H.264 "X264 Encoding Guide")<br>
+[X265 Commands](http://x265.readthedocs.io/en/default/cli.html "X265 Encoding Guide")<br>
+[Kvazaar - Open Source HEVC Encoding Library GitHub Project](https://github.com/ultravideo/kvazaar "Kvazaar GitHub")<br>
+[Kvazaar Official Webpage](http://ultravideo.cs.tut.fi/#encoder "Kvazaar Official Webpage")<br>
+[VP9 Compression Guide](https://sites.google.com/a/webmproject.org/wiki/ffmpeg/vp9-encoding-guide "VP9 Compression Guide")<br>
+[VP9 Encoder Parameters](https://www.webmproject.org/docs/encoder-parameters/ "VP9 Encoder Parameters")<br>
+[VP9 vs. H.264 vs. H.265 Comparison](https://blogs.gnome.org/rbultje/2015/09/28/vp9-encodingdecoding-performance-vs-hevch-264/ "VP9 vs. H.264 vs. H.265")<br>
+[FFV1 Video Encoding](https://trac.ffmpeg.org/wiki/Encode/FFV1 "FFV1 Video Encoding")<br>
+[FFMPEG Presets Github](https://github.com/joeyblake/FFmpeg-Presets "FFMPEG Precompiled Presets")<br>
+[HW Acceleration](https://trac.ffmpeg.org/wiki/HWAccelIntro "HW Acceleration")<br>
