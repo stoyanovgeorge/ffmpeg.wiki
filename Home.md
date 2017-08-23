@@ -1,18 +1,18 @@
 # FFMPEG Guide
 
 ## How To:
-1. [Compile FFMPEG from source]("FFMPEG Compilation from Source")
-2. [Cut Video]("How to Cut Video in FFMPEG")
-3. [Compare Video]("Video Comparison")
-4. [Concatenate Video Clips]("Concatenate Video Clips")
-5. [Map Audio Channels]("Map Audio Channels")
+1. [Compile FFMPEG from source](https://github.com/stoyanovgeorge/ffmpeg/wiki/FFMPEG-Compilation-from-Source "FFMPEG Compilation from Source")
+2. [Cut Video](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Cut-Video-in-FFMPEG "How to Cut Video in FFMPEG")
+3. [Compare Video](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Compare-Video "Video Comparison")
+4. [Concatenate Video Clips](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Concatenate-Video-Clips-in-FFMPEG "Concatenate Video Clips")
+5. [Streams Mapping](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Map-Streams-in-FFMPEG "Map Audio Channels")
 6. Play Raw Video
 7. Encode Raw Video
 8. Burn Frame Rate Into the Picture
-9. [Video Encoding]( "Video Encoding")
+9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG#h264-encoding "Video Encoding")
 10. Encode Uncompressed Video
-11. [FFPROBE usage]( "FFPROBE Examples")
-12. [Additional Commands]("Additional Commands")
+11. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
+12. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
 
 ### References:
 [Comparison of Video Codecs and Containers](http://download.das-werkstatt.com/pb/mthk/info/video/comparison_video_codecs_containers.html "Video Codecs Comparison")<br \>
