@@ -9,7 +9,7 @@
 6. Play Raw Video
 7. Encode Raw Video
 8. Burn Frame Rate Into the Picture
-9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG#h264-encoding "Video Encoding")
+9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG "Video Encoding")
 10. Encode Uncompressed Video
 11. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
 12. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
