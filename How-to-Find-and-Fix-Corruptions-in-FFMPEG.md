@@ -17,9 +17,11 @@ By default ffmpeg is grabbing only the first video and audio stream, so in case 
 ffmpeg -y -i input.ts -copyts -map 0 -c copy -ignore_unknown ../volume/fixed_output.ts
 ```
 This command is copying the whole TS to the fixed_output.ts file. Please note that if there is a scrambled channel and/or stream in the MPTS you will need to use the `-copyts` flag, otherwise ffmpeg won't copy the TS completely. 
-You can also use the following command to copy only certain programs to the output: 
+You can also use the following command to copy only certain programs to the output:
+``` 
 ffmpeg -y -i input.ts -map 0:p:1 -map:p:2 -map:p:3 -c copy -ignore_unknown ../volume/fixed_output.ts
-where `-map 0:p:1`, `-map 0:p:2`, etc are defining which programs to be forwarded to the output only. 
+```
+where:<br> `-map 0:p:1`, `-map 0:p:2`, etc are defining which programs to be forwarded to the output only. <br>
 You can see the programs in the MPTS using the following command: 
 ```
 ffmpeg -i input.ts
