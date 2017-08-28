@@ -26,3 +26,4 @@ You can see the programs in the MPTS using the following command:
 ```
 ffmpeg -i input.ts
 ```
+When the channels are forwarded ffmpeg won't preserve their names and service providers so you can use `-metadata service_name="Service Name"` and `-metadata service_provider="ServiceProviderName"`
