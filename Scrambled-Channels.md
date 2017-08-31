@@ -176,5 +176,5 @@ I have also tried to get the same information using tsreport and tsinfo part of 
 
 
 ### References
-[dvbsnoop](http://dvbsnoop.sourceforge.net/ "DVBSNOOP official webpage")<br>
-[demuxtoy](http://altaisdigital.com/index.php/test-tools/ts-analyser-linux-command-line "Demuxtoy official webpage")
+[DVBsnoop](http://dvbsnoop.sourceforge.net/ "DVBSNOOP official webpage")<br>
+[Ddemuxtoy](http://altaisdigital.com/index.php/test-tools/ts-analyser-linux-command-line "Demuxtoy official webpage")
