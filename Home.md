@@ -13,6 +13,7 @@
 10. [Find and Fix Video Errors](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Find-and-Fix-Corruptions-in-FFMPEG "Find and Fix Video Errors")
 10. Encode Uncompressed Video
 11. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
+12. [Scrambled Channels](https://github.com/stoyanovgeorge/ffmpeg/wiki/Scrambled-Channels "How to deal with scrambled channels")
 12. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
 
 ### References:
@@ -39,4 +40,5 @@
 [VP9 vs. H.264 vs. H.265 Comparison](https://blogs.gnome.org/rbultje/2015/09/28/vp9-encodingdecoding-performance-vs-hevch-264/ "VP9 vs. H.264 vs. H.265")<br>
 [VP9 Encoder Parameters](https://www.webmproject.org/docs/encoder-parameters/ "VP9 Encoder Parameters")<br>
 [Concatenate in FFMPEG](https://trac.ffmpeg.org/wiki/Concatenate "Concatenate in FFMPEG")<br>
-
+[DVBsnoop](http://dvbsnoop.sourceforge.net/ "DVBSNOOP official webpage")<br>
+[Ddemuxtoy](http://altaisdigital.com/index.php/test-tools/ts-analyser-linux-command-line "Demuxtoy official webpage")
