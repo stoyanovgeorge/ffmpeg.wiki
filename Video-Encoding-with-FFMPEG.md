@@ -1,16 +1,5 @@
 # Video Encoding
 There are many video codecs existing and in use in the real world. Here there are described only the most widely used codecs, which also provide good quality/bandwidth ration.
-### CBR Encoding
-
-```
-$ ffmpeg -i input.mxf \
--c:v libx264 -x264opts nal-hrd=cbr \
--b:v 30M -minrate:v 30M -maxrate:v 30M -muxrate 35M -bufsize:v 25M \
--acodec aac -ac 2 -b:a 128k \
--f mpegts output.ts
-```
-
-So this command will create completely CBR TS from an input file. Here it is important the video bitrate (b:v) to be equal to the video maximal and minimal video bitrate, the muxrate has to be 10-15% higher than the set video bitrate including the audio bitrate and the buffsize to be around 70% of the video bitrate. 
 
 ### H.264 Encoding
 The H.264 is by far the most used codec nowadays and it is also known as MPEG-4 part 10 and it is broadly supported by most of the today's decoding devices. The syntax of the encoding command using ffmpeg is:
@@ -28,6 +17,18 @@ where: <br>
 
 You can encode the video lossless using constant rate factor **crf = 0** The fastest way to encode it is using the ultrafast preset: `ffmpeg -i input -c:v libx264 -preset ultrafast -crf 0 output.mkv`and the preset which will provide you with the best compression is using the veryslow preset: `ffmpeg -i input -c:v libx264 -preset veryslow -crf 0 output.mkv`
 
+#### CBR Encoding
+
+```
+$ ffmpeg -i input.mxf \
+-c:v libx264 -x264opts nal-hrd=cbr \
+-b:v 30M -minrate:v 30M -maxrate:v 30M -muxrate 35M -bufsize:v 25M \
+-acodec aac -ac 2 -b:a 128k \
+-f mpegts output.ts
+```
+
+So this command will create completely CBR TS from an input file. Here it is important the video bitrate (b:v) to be equal to the video maximal and minimal video bitrate, the muxrate has to be 10-15% higher than the set video bitrate including the audio bitrate and the buffsize to be around 70% of the video bitrate. This command will create a CBR TS with 10-15% of stuffing. 
+
 **Note**: For more information you can refer to [X264 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/H.264 "X264 Encoding Guide")
 ### H.265 Encoding
 The H.265 encoding algorithm is the successor of H.264 encoding and it promises almost twice bandwidth reduction for achieving the same video quality. Unfortunately this is also related to much slower encoding process. There are currently two codecs available for H.265 and Kvazaar. x265 is by far more popular than Kvazaar.
@@ -37,7 +38,6 @@ The syntax of the x265 command is exactly the same as the x264 command so you ca
 ffmpeg -i <source> -c:v libx265 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
 
 ```
-
 ##### Kvazaar Encoding
 
 Kvayaar is an open-source HEVC encoder licensed under LGPLv2.1. Kvazaar is not yet finished and does not implement all the features of HEVC. Compression performance will increase as we add more coding tools. The syntax of kvazaar is very similar to x264 but you can also use the kvazaar encoder:
@@ -65,6 +65,23 @@ where:<br>
 **--lossless** - specifies lossless encoding of the content <br>
 **--no-psnr** - disables the PSNR calculation <br>
 **-o <output>** - defines the path to the output file <br>
+
+#### x265 CBR Encoding
+
+Unfortunately I didn't find a way to create CBR ts output here. This is the command which is creating the closest to CBR bitrate:
+
+```
+ffmpeg -i input.mxf -c:v libx265 -x265-params strict-cbr=1:vbv-bufsize=25000:vbv-maxrate=25000:muxrate=300‌​00:bitrate=25000 -c:a copy -f mpegts output.ts
+```
+
+where you pass the following x265 parameters: 
+1. strict-cbr=1 to force the use of CBR encoding
+2. vbv-bufsize to set the size of the video buffer
+3. vbv-maxrate  to set the maximal video bitrate
+4. muxrate to set the rate of the multiplex. 
+5. bitrate to set the bitrate of the video bitrate
+
+Unfortunately in this case the ffmpeg is erasing the stuffing bits, it is not adding them to the output TS file. 
 
 ### VP9 Encoding
 VP9 is an open and royalty free[1] video coding format developed by Google. VP9 is a successor to VP8 and competes with MPEG's High Efficiency Video Coding (HEVC/H.265).
