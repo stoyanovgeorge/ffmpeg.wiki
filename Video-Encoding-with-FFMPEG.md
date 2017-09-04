@@ -1,5 +1,11 @@
 # Video Encoding
 There are many video codecs existing and in use in the real world. Here there are described only the most widely used codecs, which also provide good quality/bandwidth ration.
+### CBR Encoding
+
+```ffmpeg -i input.mxf -c:v libx264 -x264opts nal-hrd=cbr -b:v 30M -minrate:v 30M -maxrate:v 30M -muxrate 35M -bufsize:v 25M -acodec aac -ac 2 -b:a 128k -f mpegts output.ts```
+
+So this command will create completely CBR TS from an input file. Here it is important the video bitrate (b:v) to be equal to the video maximal and minimal video bitrate, the muxrate has to be 10-15% higher than the set video bitrate including the audio bitrate and the buffsize to be around 70% of the video bitrate. 
+
 ### H.264 Encoding
 The H.264 is by far the most used codec nowadays and it is also known as MPEG-4 part 10 and it is broadly supported by most of the today's decoding devices. The syntax of the encoding command using ffmpeg is:
 ```
