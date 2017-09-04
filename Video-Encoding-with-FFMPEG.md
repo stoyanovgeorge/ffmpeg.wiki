@@ -82,13 +82,13 @@ ffmpeg -i <input> \
 ```
 
 where you pass the following x265 parameters: 
-1. muxrate to set the rate of the multiplex. 
-2. -b:v to set the video bitrate 
-3. strict-cbr=1 to force the use of CBR encoding
-4. vbv-bufsize to set the size of the video buffer
-5. vbv-maxrate  to set the maximal video bitrate
+**- muxrate** to set the rate of the multiplex. 
+**-b:v** to set the video bitrate 
+**strict-cbr=1** to force the use of CBR encoding
+**vbv-bufsize** to set the size of the video buffer in Kbps
+**vbv-maxrate**  to set the maximal video bitrate in Kbps
 
-In this case the output TS file will be 30Mbps and approximately 5Mbps of it will be stuffing bits. 
+In this case the output TS file will be 30Mbps and approximately 5Mbps of it will be stuffing bits. Please note that all parameters passed after the `-x265-params` should be separated with **:**
 
 ### VP9 Encoding
 VP9 is an open and royalty free[1] video coding format developed by Google. VP9 is a successor to VP8 and competes with MPEG's High Efficiency Video Coding (HEVC/H.265).
