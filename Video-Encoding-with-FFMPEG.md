@@ -4,8 +4,8 @@ There are many video codecs existing and in use in the real world. Here there ar
 ### H.264 Encoding
 The H.264 is by far the most used codec nowadays and it is also known as MPEG-4 part 10 and it is broadly supported by most of the today's decoding devices. The syntax of the encoding command using ffmpeg is:
 ```
-ffmpeg -i <source> -c:v libx264 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
-
+ffmpeg -i <source> \
+-c:v libx264 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
 ```
 where: <br>
 **-i** defines the path to the input video file<br>
@@ -20,11 +20,11 @@ You can encode the video lossless using constant rate factor **crf = 0** The fas
 ##### CBR Encoding
 
 ```
-$ ffmpeg -i input.mxf \
+$ ffmpeg -i <input> \
 -c:v libx264 -x264opts nal-hrd=cbr \
 -b:v 30M -minrate:v 30M -maxrate:v 30M -muxrate 35M -bufsize:v 25M \
 -acodec aac -ac 2 -b:a 128k \
--f mpegts output.ts
+-f mpegts <output>
 ```
 
 So this command will create completely CBR TS from an input file. Here it is important the video bitrate (b:v) to be equal to the video maximal and minimal video bitrate, the muxrate has to be 10-15% higher than the set video bitrate including the audio bitrate and the buffsize to be around 70% of the video bitrate. This command will create a CBR TS with 10-15% of stuffing. 
@@ -35,15 +35,16 @@ The H.265 encoding algorithm is the successor of H.264 encoding and it promises 
 ##### x265 Encoding
 The syntax of the x265 command is exactly the same as the x264 command so you can refer to the above [section](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG#h264-encoding "H264 Encoding Guide"). Usage:
 ```
-ffmpeg -i <source> -c:v libx265 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
-
+ffmpeg -i <source> \
+-c:v libx265 -an -preset ultrafast -crf 20 -pix_fmt yuv422p <output>
 ```
 ##### Kvazaar Encoding
 
 Kvayaar is an open-source HEVC encoder licensed under LGPLv2.1. Kvazaar is not yet finished and does not implement all the features of HEVC. Compression performance will increase as we add more coding tools. The syntax of kvazaar is very similar to x264 but you can also use the kvazaar encoder:
 
 ```
-ffmpeg -i <input> -c:v libkvazaar -an -preset ultrafast -lossless -o <output>
+ffmpeg -i <input> \
+-c:v libkvazaar -an -preset ultrafast -lossless -o <output>
 ```
 where:<br>
 **-c:v libkvazaar** - defines the encoding library<br>
@@ -54,7 +55,9 @@ where:<br>
 You can also use the built-in kvazaar encoder stand alone. Here is an example command:
 
 ```
-kvazaar -i <input> --input-res <width>x<height> --preset <preset> --gop xxx -n xxx --lossless --no-psnr -o <output>
+kvazaar -i <input> \
+--input-res <width>x<height> --preset <preset> --gop xxx -n xxx --lossless --no-psnr \
+-o <output>
 ```
 where:<br>
 **-i <input>** - specifies the path to the input file<br>
@@ -71,7 +74,11 @@ where:<br>
 Unfortunately I didn't find a way to create CBR ts output here. This is the command which is creating the closest to CBR bitrate:
 
 ```
-ffmpeg -i input.mxf -c:v libx265 -b:v 25M -muxrate 30M -x265-params strict-cbr=1:vbv-bufsize=25000:vbv-maxrate=25000 -c:a copy -f mpegts test3.ts
+ffmpeg -i <input> \
+-c:v libx265 -b:v 25M -muxrate 30M \
+-x265-params strict-cbr=1:vbv-bufsize=25000:vbv-maxrate=25000 \
+-c:a copy \
+-f mpegts <output.ts>
 ```
 
 where you pass the following x265 parameters: 
@@ -87,7 +94,9 @@ In this case the output TS file will be 30Mbps and approximately 5Mbps of it wil
 VP9 is an open and royalty free[1] video coding format developed by Google. VP9 is a successor to VP8 and competes with MPEG's High Efficiency Video Coding (HEVC/H.265).
 Usage:
 ```
-ffmpeg -i <source> -c:v libvpx-vp9 -pass 1 -b:v 10000K -threads 8 -speed 4 -an <output.webm>
+ffmpeg -i <source> \
+-c:v libvpx-vp9 -pass 1 -b:v 10000K -threads 8 -speed 4 -an \
+<output.webm>
 
 ```
 The command is very similar to x264 encoding the differences are: <br>
