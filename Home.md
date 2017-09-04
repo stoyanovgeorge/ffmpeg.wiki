@@ -12,9 +12,10 @@
 9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG "Video Encoding")
 10. [Find and Fix Video Errors](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Find-and-Fix-Corruptions-in-FFMPEG "Find and Fix Video Errors")
 10. Encode Uncompressed Video
-11. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
-12. [Scrambled Channels](https://github.com/stoyanovgeorge/ffmpeg/wiki/Scrambled-Channels "How to deal with scrambled channels")
-12. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
+11. [Bit Depth Change](https://github.com/stoyanovgeorge/ffmpeg/wiki/bit_depth "Bit Depth")
+12. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
+13. [Scrambled Channels](https://github.com/stoyanovgeorge/ffmpeg/wiki/Scrambled-Channels "How to deal with scrambled channels")
+14. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
 
 ### References:
 [Comparison of Video Codecs and Containers](http://download.das-werkstatt.com/pb/mthk/info/video/comparison_video_codecs_containers.html "Video Codecs Comparison")<br>
