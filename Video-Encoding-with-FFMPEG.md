@@ -17,7 +17,7 @@ where: <br>
 
 You can encode the video lossless using constant rate factor **crf = 0** The fastest way to encode it is using the ultrafast preset: `ffmpeg -i input -c:v libx264 -preset ultrafast -crf 0 output.mkv`and the preset which will provide you with the best compression is using the veryslow preset: `ffmpeg -i input -c:v libx264 -preset veryslow -crf 0 output.mkv`
 
-#### CBR Encoding
+##### CBR Encoding
 
 ```
 $ ffmpeg -i input.mxf \
@@ -71,17 +71,17 @@ where:<br>
 Unfortunately I didn't find a way to create CBR ts output here. This is the command which is creating the closest to CBR bitrate:
 
 ```
-ffmpeg -i input.mxf -c:v libx265 -x265-params strict-cbr=1:vbv-bufsize=25000:vbv-maxrate=25000:muxrate=300‌​00:bitrate=25000 -c:a copy -f mpegts output.ts
+ffmpeg -i input.mxf -c:v libx265 -b:v 25M -muxrate 30M -x265-params strict-cbr=1:vbv-bufsize=25000:vbv-maxrate=25000 -c:a copy -f mpegts test3.ts
 ```
 
 where you pass the following x265 parameters: 
-1. strict-cbr=1 to force the use of CBR encoding
-2. vbv-bufsize to set the size of the video buffer
-3. vbv-maxrate  to set the maximal video bitrate
-4. muxrate to set the rate of the multiplex. 
-5. bitrate to set the bitrate of the video bitrate
+1. muxrate to set the rate of the multiplex. 
+2. -b:v to set the video bitrate 
+3. strict-cbr=1 to force the use of CBR encoding
+4. vbv-bufsize to set the size of the video buffer
+5. vbv-maxrate  to set the maximal video bitrate
 
-Unfortunately in this case the ffmpeg is erasing the stuffing bits, it is not adding them to the output TS file. 
+In this case the output TS file will be 30Mbps and approximately 5Mbps of it will be stuffing bits. 
 
 ### VP9 Encoding
 VP9 is an open and royalty free[1] video coding format developed by Google. VP9 is a successor to VP8 and competes with MPEG's High Efficiency Video Coding (HEVC/H.265).
