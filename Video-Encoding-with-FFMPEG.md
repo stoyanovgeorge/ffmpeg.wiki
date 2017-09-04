@@ -81,12 +81,12 @@ ffmpeg -i <input> \
 -f mpegts <output.ts>
 ```
 
-where you pass the following x265 parameters: 
-**- muxrate** to set the rate of the multiplex. 
-**-b:v** to set the video bitrate 
-**strict-cbr=1** to force the use of CBR encoding
-**vbv-bufsize** to set the size of the video buffer in Kbps
-**vbv-maxrate**  to set the maximal video bitrate in Kbps
+where you pass the following x265 parameters: <br>
+**- muxrate** to set the rate of the multiplex. <br>
+**-b:v** to set the video bitrate <br>
+**strict-cbr=1** to force the use of CBR encoding<br>
+**vbv-bufsize** to set the size of the video buffer in Kbps<br>
+**vbv-maxrate**  to set the maximal video bitrate in Kbps<br>
 
 In this case the output TS file will be 30Mbps and approximately 5Mbps of it will be stuffing bits. Please note that all parameters passed after the `-x265-params` should be separated with **:**
 
