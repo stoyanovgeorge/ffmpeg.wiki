@@ -27,7 +27,7 @@ $ ffmpeg -i <input> \
 -f mpegts <output>
 ```
 
-So this command will create completely CBR TS from an input file. Here it is important the video bitrate (b:v) to be equal to the video maximal and minimal video bitrate, the muxrate has to be 10-15% higher than the set video bitrate including the audio bitrate and the buffsize to be around 70% of the video bitrate. This command will create a CBR TS with 10-15% of stuffing. 
+So this command will create completely CBR TS from an input file. Here it is important the video bitrate (b:v) to be equal to the video maximal and minimal video bitrate, the muxrate has to be 10-15% higher than the set video bitrate including the audio bitrate and the buffsize to be around 70% of the video bitrate. This command will create a CBR TS with 10-15% of stuffing. If you get `DTS < PCR` error, you should increase the size of the muxrate.  
 
 **Note**: For more information you can refer to [X264 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/H.264 "X264 Encoding Guide")
 ### H.265 Encoding
@@ -89,6 +89,7 @@ where you pass the following x265 parameters: <br>
 **vbv-maxrate**  to set the maximal video bitrate in Kbps<br>
 
 In this case the output TS file will be 30Mbps and approximately 5Mbps of it will be stuffing bits. Please note that all parameters passed after the `-x265-params` should be separated with **:**
+
 
 ### VP9 Encoding
 VP9 is an open and royalty free[1] video coding format developed by Google. VP9 is a successor to VP8 and competes with MPEG's High Efficiency Video Coding (HEVC/H.265).
