@@ -8,7 +8,7 @@
 5. [Streams Mapping](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Map-Streams-in-FFMPEG "Map Audio Channels")
 6. Play Raw Video
 7. Encode Raw Video
-8. Burn Frame Rate Into the Picture
+8. [Burn Frame Rate Into the Picture](https://github.com/stoyanovgeorge/ffmpeg/wiki/Burn-Frame-Number "Burn Frame Numbers into the picture")
 9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG "Video Encoding")
 10. [Find and Fix Video Errors](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Find-and-Fix-Corruptions-in-FFMPEG "Find and Fix Video Errors")
 10. Encode Uncompressed Video
