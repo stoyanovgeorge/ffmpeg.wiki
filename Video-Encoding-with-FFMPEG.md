@@ -23,7 +23,7 @@ You can encode the video lossless using constant rate factor **crf = 0** The fas
 $ ffmpeg -i <input> \
 -c:v libx264 -x264opts nal-hrd=cbr \
 -b:v 30M -minrate:v 30M -maxrate:v 30M -muxrate 35M -bufsize:v 25M \
--acodec aac -ac 2 -b:a 128k \
+-c:a aac -ac 2 -b:a 128k \
 -f mpegts <output>
 ```
 
@@ -79,7 +79,7 @@ Unfortunately I didn't find a way to create CBR ts output here. This is the comm
 ffmpeg -i <input> \
 -c:v libx265 -b:v 25M -muxrate 30M \
 -x265-params strict-cbr=1:vbv-bufsize=25000:vbv-maxrate=25000 \
--c:a copy \
+-c:a aac -ac 2 -b:a 128k \
 -f mpegts <output.ts>
 ```
 
