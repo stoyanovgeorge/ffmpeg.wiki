@@ -2,7 +2,7 @@
 
 ### FFMPEG Command
 ```
-ffmpeg -ss 00:00:45.0 -i input.mp4 -to 00:02:00.0 -c:a copy -c:v copy output.mp4
+ffmpeg -i <input> -ss 00:00:45.0 -i input.mp4 -to 00:02:00.0 -c copy output.mp4
 
 ```
 This will cut the video between 45 seconds and 2 minutes, so the output video will be 1:15 minutes long: <br>
