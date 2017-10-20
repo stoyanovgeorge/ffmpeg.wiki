@@ -30,7 +30,9 @@ Another useful option is the definition of the gop-size. This can be done using 
 When encoding interpolated video make sure to add the two flags: `-flags +ilme+ildct`. So a standard transcoding line in FFMPEG for creation interpolated PAL CBR TS file with fixed frame rate is:
 ```
 ffmpeg -i input.mp4 \
-        -c:v libx264 -r 25 -s 720:576 -flags +ilme+ildct -x264opts keyint=250:nal-hrd=cbr:force-cfr \
+        -c:v libx264 -r 25 -s 720:576 \
+        -flags +ilme+ildct \
+        -x264opts keyint=250:nal-hrd=cbr:force-cfr \
         -b:v 50M -minrate:v 50M -maxrate:v 50M -muxrate 70M -bufsize:v 130M \
         -c:a aac -ac 2 -b:a 128k \
         -f mpegts output.ts
