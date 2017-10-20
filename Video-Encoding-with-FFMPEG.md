@@ -17,6 +17,24 @@ where: <br>
 
 You can encode the video lossless using constant rate factor **crf = 0** The fastest way to encode it is using the ultrafast preset: `ffmpeg -i input -c:v libx264 -preset ultrafast -crf 0 output.mkv`and the preset which will provide you with the best compression is using the veryslow preset: `ffmpeg -i input -c:v libx264 -preset veryslow -crf 0 output.mkv`
 
+##### Frame Rate conversion
+
+By default when transcoding a video the frame rate will be reported by mediainfo as variable, in order to fix that you can add `-x264opts force-cfr` which will fix the frame rate.
+
+##### GoP size
+
+Another useful option is the definition of the gop-size. This can be done using another x264 options: `-x264opts keyint=1` This will create a video with only I-frames. The `keyint=xxx` - determines the maximum distance between I-frames. The recommended default key interval is 250.
+
+##### Interpolated video
+
+When encoding interpolated video make sure to add the two flags: `-flags +ilme+ildct`. So a standard transcoding line in FFMPEG for creation interpolated PAL CBR TS file with fixed frame rate is:
+```
+ffmpeg -i input.mp4 \
+        -c:v libx264 -r 25 -s 720:576 -flags +ilme+ildct -x264opts keyint=250:nal-hrd=cbr:force-cfr \
+        -b:v 50M -minrate:v 50M -maxrate:v 50M -muxrate 70M -bufsize:v 130M \
+        -c:a aac -ac 2 -b:a 128k \
+        -f mpegts output.ts
+```
 ##### CBR Encoding
 
 ```
