@@ -21,7 +21,8 @@
 [Comparison of Video Codecs and Containers](http://download.das-werkstatt.com/pb/mthk/info/video/comparison_video_codecs_containers.html "Video Codecs Comparison")<br>
 [List of YUV Formats](http://www.fourcc.org/yuv.php "List of YUV Formats")<br>
 [Comparison of Container Formats](http://www.digitizationguidelines.gov/guidelines/video_reformatting_compare.html "Comparison of Container Formats")<br>
-[X264 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/H.264 "X264 Encoding Guide")
+[X264 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/H.264 "X264 Encoding Guide")<br>
+[x264 FFmpeg Options Guide](https://sites.google.com/site/linuxencoding/x264-ffmpeg-mapping "x264 FFmpeg Options Guide")<br>
 [FFV1 Video Encoding](https://trac.ffmpeg.org/wiki/Encode/FFV1 "FFV1 Video Encoding")<br>
 [PSNR Tool Comparisons](https://rwdy15.wordpress.com/category/psnr/ "PSNR Tool Comparison")<br>
 [Netflix VMAF - Video Multi-Method Assessment Fusion](https://github.com/Netflix/vmaf "Netflix VMAF - Video Multi-Method Assessment Fusion")<br>
