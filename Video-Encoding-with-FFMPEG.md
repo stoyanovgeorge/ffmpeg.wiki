@@ -40,8 +40,7 @@ ffmpeg -i input.mp4 \
 ##### Color transformation, multiplexing and color conversion and image conversion (Complex case)
 
 ```
-ffmpeg -analyzeduration 100M \
-       -probesize 100M \
+ffmpeg -analyzeduration 100M -probesize 100M \
        -loop 1 -i image.jpg -i left.wav -i right.wav \
        -map 0 -map 1 -map 2 \
        -c:v libx264 -pix_fmt yuv422p10le -coder 0 -t 12 -r 50 \
