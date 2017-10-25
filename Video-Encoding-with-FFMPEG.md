@@ -50,15 +50,15 @@ ffmpeg -analyzeduration 100M \
        -c:a copy \
        video.mxf
 ```
-So this command will create a new video.mxf file consisting three streams, a static picture for the video, and two mono channels left.wav and right.wav. The different settings here are: 
-*-map 0/1/2* - streams mapping of all three streams into the output file
-*-coder 0* - disabling of the CABAC encoder. CABAC is the default entropy encoder used by x264. Though somewhat slower on both the decoding and encoding end, it offers 10-15% improved compression on live-action sources and considerably higher improvements on animated sources, especially at low bitrates.
-*-r 50* - frame rate
-*keyint=1* - create a video with only I-frames
-*intra-refresh=1* - create IDR frames
-*force-cfr* - force the frame rate to be constant 
-*-color_primaries 1 - color_trc 1 - colorspace 1* - force the output to be encoded in BT.709 colorspace
-*-pix_fmt yuv422p10le* - force the pixel format to be 4:2:2 with 10 bits
+So this command will create a new video.mxf file consisting three streams, a static picture for the video, and two mono channels left.wav and right.wav. The different settings here are: <br>
+**-map 0/1/2** - streams mapping of all three streams into the output file<br>
+**-coder 0** - disabling of the CABAC encoder. CABAC is the default entropy encoder used by x264. Though somewhat slower on both the decoding and encoding end, it offers 10-15% improved compression on live-action sources and considerably higher improvements on animated sources, especially at low bitrates.<br>
+**-r 50** - frame rate<br>
+**keyint=1** - create a video with only I-frames<br>
+**intra-refresh=1** - create IDR frames<br>
+**force-cfr** - force the frame rate to be constant<br> 
+**-color_primaries 1 - color_trc 1 - colorspace 1** - force the output to be encoded in BT.709 colorspace<br>
+**-pix_fmt yuv422p10le** - force the pixel format to be 4:2:2 with 10 bits<br>
 
 ##### CBR Encoding
 
