@@ -14,7 +14,7 @@ This command will map only the streams with ID 0:1, 0:2, 0:3 and 0:4 to the outp
 
 ### Mapping of whole programs
 ```
-ffmpeg -i input.ts -map 0:p:1 -map 0:p:2 -map 0:p:3 -map 0:4 -c copy output.ts
+ffmpeg -i input.ts -map 0:p:1 -map 0:p:2 -map 0:p:3 -map 0:p:4 -c copy output.ts
 ```
 This command will map to the output only programs with ID 1, 2, 3 and 4 to the output ts.
 ### Mapping of everything
@@ -22,6 +22,14 @@ This command will map to the output only programs with ID 1, 2, 3 and 4 to the o
 ffmpeg -i input.ts -map 0 -c copy output.ts
 ```
 This command will copy everything on the input and insert it in the output without re-encoding it. In some particular cases you should also . Please note that ffmpeg won't execute this command in case you have a stream which is scrambled. In that case you should use some of the above mentioned methods to exclude the scrambled streams or `-copyts`.
+
+### Multiplexing of three independent sources
+
+```
+ffmpeg -analyzeduration 100M -probesize 100M -i video.mp4 -i left.wav -i right.wav -map 0 -map 1 -map 2 -c copy video.mxf
+```
+
+This command will multiplex the video file video.mp4 and the two audio files into a new file: video.mxf
 
 # Audio Streams Mapping
 
