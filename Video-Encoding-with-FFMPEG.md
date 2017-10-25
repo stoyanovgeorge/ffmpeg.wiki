@@ -37,6 +37,29 @@ ffmpeg -i input.mp4 \
         -c:a aac -ac 2 -b:a 128k \
         -f mpegts output.ts
 ```
+##### Color transformation, multiplexing and color conversion and image conversion (Complex case)
+
+```
+ffmpeg -analyzeduration 100M \
+       -probesize 100M \
+       -loop 1 -i image.jpg -i left.wav -i right.wav \
+       -map 0 -map 1 -map 2 \
+       -c:v libx264 -pix_fmt yuv422p10le -coder 0 -t 12 -r 50 \
+       -x264opts keyint=1:intra-refresh=1:force-cfr \
+       -color_primaries 1 -color_trc 1 -colorspace 1 \
+       -c:a copy \
+       video.mxf
+```
+So this command will create a new video.mxf file consisting three streams, a static picture for the video, and two mono channels left.wav and right.wav. The different settings here are: 
+*-map 0/1/2* - streams mapping of all three streams into the output file
+*-coder 0* - disabling of the CABAC encoder. CABAC is the default entropy encoder used by x264. Though somewhat slower on both the decoding and encoding end, it offers 10-15% improved compression on live-action sources and considerably higher improvements on animated sources, especially at low bitrates.
+*-r 50* - frame rate
+*keyint=1* - create a video with only I-frames
+*intra-refresh=1* - create IDR frames
+*force-cfr* - force the frame rate to be constant 
+*-color_primaries 1 - color_trc 1 - colorspace 1* - force the output to be encoded in BT.709 colorspace
+*-pix_fmt yuv422p10le* - force the pixel format to be 4:2:2 with 10 bits
+
 ##### CBR Encoding
 
 ```
