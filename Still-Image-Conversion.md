@@ -17,9 +17,16 @@ This command will show you the type of the frames for the first 5 seconds (read_
 
 You can convert your video sequence with FFV1 using the following syntax: 
 ```
-ffmpeg -i input_file.xxx -c:v ffv1 -level 3 -threads 8 -coder 1 -context 1 -g 1 -c:a copy output.mkv
+ffmpeg -i input_file.xxx \
+        -c:v ffv1 \
+        -level 3 \
+        -threads 8 \
+        -coder 1 \
+        -context 1 \
+        -g 1 \
+        -c:a copy output.mkv
 ```
-Here I am converting the input_file.xxx using FFV1. 
+Here I am converting the input_file.xxx using FFV1 using GoP (group of pictures) 1, which will ensure that my output video sequence is consisted of only I-frames. The explanation of the rest of the parameters you can find in the table below: 
 
 |Name	| FFmpeg argument |	Valid values |	Comments                                                      |
 |-------|-----------------|------------------|----------------------------------------------------------------|
