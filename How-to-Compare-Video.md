@@ -1,5 +1,4 @@
 # How to Compare Video in FFMPEG
-___
 
 ### FFMPEG Commands
 ___
@@ -32,7 +31,17 @@ sudo apt install -y \
         python-tk \
         git
 sudo -H pip install --upgrade pip
-pip install --user numpy scipy matplotlib notebook pandas sympy nose scikit-learn scikit-image h5py
+pip install --user \
+        numpy \
+        scipy \
+        matplotlib \
+        notebook \
+        pandas \
+        sympy \
+        nose \
+        scikit-learn \
+        scikit-image \
+        h5py
 ```
 The VDK package has its core feature extraction library written in C, and the rest scripting code written in Python. It also has a stand-alone C++ implementation that is Python-independent. To build the C/C++ code, it requires gcc and g++ (>=4.8). To run scripts and tests, it requires Python2 (>= 2.7) installed.
 
