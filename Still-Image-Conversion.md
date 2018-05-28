@@ -34,6 +34,6 @@ You can export the video into a single screenshot or multiple screenshots using 
 * `ffmpeg -i input.mkv -c copy -f mjpeg lossless%05d.png` - extracts all the frames from the input video and creates png files called lossless00001.png, lossless00002.png and so on, the `%05d` defines the length of the preceding zeros. 
 
 ### References
-[FFV1 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/FFV1 "FFMPEG FFV1 Encoding Guide")
+[FFV1 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/FFV1 "FFMPEG FFV1 Encoding Guide")<br>
 [List of Lossless Codecs](https://antumdeluge.wordpress.com/lossless-ffmpeg-video-encoders/ "List of Lossless Codecs 
 Supported by FFMPEG")
