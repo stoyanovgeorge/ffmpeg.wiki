@@ -103,7 +103,7 @@ If everything is OK, the unittest script should return that all tests has been c
 
 ### Automated Script
 ___
-I have added automated script for VMAF installation on Debian based machines. You can find it [here](https://github.com/stoyanovgeorge/ffmpeg/blob/master/scripts/vmaf.sh "VMAF Compilation Script"). In FFMPEG was also introduced support for VMAF and this could be enabled by adding the `--enable-version3 --enable-libvmaf` line in the configuration script of ffmpeg. `enable-version3` is actually upgrading the [LGPL license](https://www.ffmpeg.org/general.html#toc-OpenCORE_002c-VisualOn_002c-and-Fraunhofer-libraries "LGPL v.3") to version 3 For more information you can check my [FFMPEG compilation script](https://github.com/stoyanovgeorge/ffmpeg/blob/master/scripts/ffmpeg.sh "FFMPEG Compilation Script")
+I have added automated script for VMAF installation on Debian based machines. You can find it [here](https://github.com/stoyanovgeorge/ffmpeg/blob/master/scripts/vmaf.sh "VMAF Compilation Script"). In FFMPEG was also introduced support for VMAF and this could be enabled by adding the `--enable-version3 --enable-libvmaf` line in the configuration script of ffmpeg. `--enable-version3` is actually upgrading the [LGPL license](https://www.ffmpeg.org/general.html#toc-OpenCORE_002c-VisualOn_002c-and-Fraunhofer-libraries "LGPL v.3") to version 3 For more information you can check my [FFMPEG compilation script](https://github.com/stoyanovgeorge/ffmpeg/blob/master/scripts/ffmpeg.sh "FFMPEG Compilation Script")
 ### Basic Usage
 ___
 
