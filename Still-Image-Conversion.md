@@ -3,7 +3,13 @@
 ### Picture Type check
 First you need to confirm that your video sequence you want to export into images is consisting of only I-frames. You can do that using the ffprobe utility: 
 ```
-ffprobe -v quiet -of csv=p=0 -read_intervals %+5 -select_streams v -show_frames -show_entries frame=pict_type /path/to/input_file.xxx
+ffprobe -v quiet \
+        -of csv=p=0 \
+        -read_intervals %+5 \
+        -select_streams v \
+        -show_frames \
+        -show_entries frame=pict_type \
+         /path/to/input_file.xxx
 ```
 This command will show you the type of the frames for the first 5 seconds (read_intervals) of the /path/to/input_file.xxx video sequence. If you see only "I" you can proceed if not, then you should convert your sequence using one of the intra-frames codecs supported in FFMPEG like FFV1, etc.. You can find a list of the most popular codecs at this [link](https://antumdeluge.wordpress.com/lossless-ffmpeg-video-encoders/ "List of Lossless Codecs Supported by FFMPEG"). 
 
