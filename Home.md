@@ -44,7 +44,7 @@
 [VP9 Encoder Parameters](https://www.webmproject.org/docs/encoder-parameters/ "VP9 Encoder Parameters")<br>
 [Concatenate in FFMPEG](https://trac.ffmpeg.org/wiki/Concatenate "Concatenate in FFMPEG")<br>
 [DVBsnoop](http://dvbsnoop.sourceforge.net/ "DVBSNOOP official webpage")<br>
-[Ddemuxtoy](http://altaisdigital.com/index.php/test-tools/ts-analyser-linux-command-line "Demuxtoy official webpage")
-[FFV1 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/FFV1 "FFMPEG FFV1 Encoding Guide")
+[Ddemuxtoy](http://altaisdigital.com/index.php/test-tools/ts-analyser-linux-command-line "Demuxtoy official webpage")<br>
+[FFV1 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/FFV1 "FFMPEG FFV1 Encoding Guide")<br>
 [List of Lossless Codecs](https://antumdeluge.wordpress.com/lossless-ffmpeg-video-encoders/ "List of Lossless Codecs 
 Supported by FFMPEG")
