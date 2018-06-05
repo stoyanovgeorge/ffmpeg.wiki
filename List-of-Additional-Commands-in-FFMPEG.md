@@ -5,3 +5,4 @@ You can see a list of all supported ffmpeg protocols issuing the following comma
 * `ffmpeg -codecs` - to see a list of supported codecs
 * `ffmpeg -encoders` - to see a list of all supported encoders
 * `ffmpeg -decoders` - to see a list of all supported decoders
+* `ffmpeg -pix_fmts` - to see a list of all supported pixel formats
