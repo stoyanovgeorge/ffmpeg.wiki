@@ -11,12 +11,11 @@
 8. [Burn Frame Rate Into the Picture](https://github.com/stoyanovgeorge/ffmpeg/wiki/Burn-Frame-Number "Burn Frame Numbers into the picture")
 9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG "Video Encoding")
 10. [Find and Fix Video Errors](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Find-and-Fix-Corruptions-in-FFMPEG "Find and Fix Video Errors")
-10. Encode Uncompressed Video
-11. [Bit Depth Change](https://github.com/stoyanovgeorge/ffmpeg/wiki/bit_depth "Bit Depth")
-12. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
-13. [Scrambled Channels](https://github.com/stoyanovgeorge/ffmpeg/wiki/Scrambled-Channels "How to deal with scrambled channels")
-14. [Still Image Conversion](https://github.com/stoyanovgeorge/ffmpeg/wiki/Still-Image-Conversion "How to convert Video into Still Images")
-15. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
+10. [Bit Depth Change](https://github.com/stoyanovgeorge/ffmpeg/wiki/bit_depth "Bit Depth")
+11. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
+12. [Scrambled Channels](https://github.com/stoyanovgeorge/ffmpeg/wiki/Scrambled-Channels "How to deal with scrambled channels")
+13. [Still Image Conversion](https://github.com/stoyanovgeorge/ffmpeg/wiki/Still-Image-Conversion "How to convert Video into Still Images")
+14. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
 
 ### References:
 [Comparison of Video Codecs and Containers](http://download.das-werkstatt.com/pb/mthk/info/video/comparison_video_codecs_containers.html "Video Codecs Comparison")<br>
