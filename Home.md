@@ -6,7 +6,7 @@
 3. [Compare Video](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Compare-Video "Video Comparison")
 4. [Concatenate Video Clips](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Concatenate-Video-Clips-in-FFMPEG "Concatenate Video Clips")
 5. [Streams Mapping](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Map-Streams-in-FFMPEG "Map Audio Channels")
-6. Play Raw Video
+6. [Nut Container Format]
 7. [Encode Raw Video](https://github.com/stoyanovgeorge/ffmpeg/wiki/Encode-Raw-Video "Raw Video Encoding")
 8. [Burn Frame Rate Into the Picture](https://github.com/stoyanovgeorge/ffmpeg/wiki/Burn-Frame-Number "Burn Frame Numbers into the picture")
 9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG "Video Encoding")
