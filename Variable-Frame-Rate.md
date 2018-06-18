@@ -41,6 +41,6 @@ ffmpeg -i input.mp4 -c:v videocodec -vsync 0 -vf setpts=N/FRAME_RATE/TB output.n
 This will preserve all the frames in the output file and will create a CFR ouput.nut file fixing all delta PTS deviations. 
 
 ### References: 
-* [NUT FFMPEG container format](https://ffmpeg.org/nut.html "FFMPEG NUT Container Format")
-* [NUT Mediawiki](https://wiki.multimedia.cx/index.php/NUT "NUT Mediawiki")
-* [NUT Structure](https://ffmpeg.org/~michael/nut.txt "NUT Container Format Structure")
+[NUT FFMPEG container format](https://ffmpeg.org/nut.html "FFMPEG NUT Container Format")<br/>
+[NUT Mediawiki](https://wiki.multimedia.cx/index.php/NUT "NUT Mediawiki")<br/>
+[NUT Structure](https://ffmpeg.org/~michael/nut.txt "NUT Container Format Structure")
