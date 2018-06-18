@@ -6,7 +6,7 @@
 3. [Compare Video](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Compare-Video "Video Comparison")
 4. [Concatenate Video Clips](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Concatenate-Video-Clips-in-FFMPEG "Concatenate Video Clips")
 5. [Streams Mapping](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Map-Streams-in-FFMPEG "Map Audio Channels")
-6. [Nut Container Format]
+6. [Variable Frame Rate and NUT](https://github.com/stoyanovgeorge/ffmpeg/wiki/Variable-Frame-Rate "CFR VFR and NUT Container Format")
 7. [Encode Raw Video](https://github.com/stoyanovgeorge/ffmpeg/wiki/Encode-Raw-Video "Raw Video Encoding")
 8. [Burn Frame Rate Into the Picture](https://github.com/stoyanovgeorge/ffmpeg/wiki/Burn-Frame-Number "Burn Frame Numbers into the picture")
 9. [Video Encoding](https://github.com/stoyanovgeorge/ffmpeg/wiki/Video-Encoding-with-FFMPEG "Video Encoding")
@@ -46,4 +46,7 @@
 [Ddemuxtoy](http://altaisdigital.com/index.php/test-tools/ts-analyser-linux-command-line "Demuxtoy official webpage")<br>
 [FFV1 Encoding Guide](https://trac.ffmpeg.org/wiki/Encode/FFV1 "FFMPEG FFV1 Encoding Guide")<br>
 [List of Lossless Codecs](https://antumdeluge.wordpress.com/lossless-ffmpeg-video-encoders/ "List of Lossless Codecs 
-Supported by FFMPEG")
+Supported by FFMPEG")<br/>
+[NUT FFMPEG container format](https://ffmpeg.org/nut.html "FFMPEG NUT Container Format")<br/>
+[NUT Mediawiki](https://wiki.multimedia.cx/index.php/NUT "NUT Mediawiki")<br/>
+[NUT Structure](https://ffmpeg.org/~michael/nut.txt "NUT Container Format Structure")
