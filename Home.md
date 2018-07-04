@@ -50,4 +50,5 @@
 Supported by FFMPEG")<br/>
 [NUT FFMPEG container format](https://ffmpeg.org/nut.html "FFMPEG NUT Container Format")<br/>
 [NUT Mediawiki](https://wiki.multimedia.cx/index.php/NUT "NUT Mediawiki")<br/>
-[NUT Structure](https://ffmpeg.org/~michael/nut.txt "NUT Container Format Structure")
+[NUT Structure](https://ffmpeg.org/~michael/nut.txt "NUT Container Format Structure")<br/>
+[FFmpeg Filtering Guide](https://trac.ffmpeg.org/wiki/FilteringGuide "FFMPEG Filtering Guide")<br/>
