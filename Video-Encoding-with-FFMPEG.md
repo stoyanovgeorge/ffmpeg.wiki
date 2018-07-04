@@ -30,13 +30,22 @@ Another useful option is the definition of the gop-size. This can be done using 
 When encoding interpolated video make sure to add the two flags: `-flags +ilme+ildct`. So a standard transcoding line in FFMPEG for creation interpolated PAL CBR TS file with fixed frame rate is:
 ```
 ffmpeg -i input.mp4 \
-        -c:v libx264 -r 25 -s 720:576 \
-        -flags +ilme+ildct \
-        -x264opts keyint=250:nal-hrd=cbr:force-cfr \
-        -b:v 50M -minrate:v 50M -maxrate:v 50M -muxrate 70M -bufsize:v 130M \
+        -fflags genpts \
+        -c:v libx264 -r 50 -s 720:576 \
+        -flags +ilme+ildct -top 1 \
+        -x264opts keyint=250:nal-hrd=cbr:force-cfr:keyint=100:min-keyint=100 \
+        -b:v 50M -minrate:v 50M -maxrate:v 50M -muxrate 70M -bufsize:v 130M -pcr_period 35 \
         -c:a aac -ac 2 -b:a 128k \
         -f mpegts output.ts
 ```
+**-fflags genpts - generates missing PTS if the DTS is present, this will recreate your packet timestamps
+**keyint - defines the GoP (group of pictures) size in frames, or how many P and B frames you will have in between the I-frames, the higher keyint the better encoding quality but this will also increase the decoding time. It is considered to be a good practice to have around 2 seconds of GoP (2 * 50fps = 100fps), which represents a good compromise
+**min-keyint - defines if the GoP will be open or closed, if the min-keyint = keyint then we have closed GoP. Usually it is good idea to have open GoP and give the encoder to decide when to insert I-frames, sometimes when you have a sudden frame change the encoder is inserting another I-frame but this is also reducing the quality of the encoding. 
+**ilme flag - forces interlaced motion estimation 
+**ildct flag - use interlaced DCT (discrete cosine transform)
+**top 1 - sets the output to top field first. Usually in PAL standard the interlaced video is using top-field first. The interlaced SD content in DVD on the other hand is using bottom field first. 
+**-pcr-period 35- is setting the PCR cycling time to 35ms. By default the PCR cycling time should be less than 40ms, so 35 or even lower value should be fine. 
+**nal-hrd=cbr	set the hypothetical reference decoder (HRD) to CBR and pack the bitstream to the specified bitrate
 ##### Color transformation, multiplexing and color conversion and image conversion (Complex case)
 
 ```
