@@ -17,7 +17,7 @@ ffmpeg -i input1.mp4 -i input2.mp4 -lavfi vstack output.mp4
 ```
 In this case both input videos should have the same width in pixels. You can also use `-shortest` to limit the duration of the output video and `inputs=xxx` to stitch more than 2 videos together. 
 
-### Grid Videos Stitching 
+### Complex (grid) Videos Stitching 
 You can also create grids with different configurations like 2x2, 3x3, 4x4 and so on. You have always to have equal numbers of the vertical and horizontal sides. If you want to put uneven number of videos you can use a black picture with the same size, which will make the stitching equal widths and heights. For example if you want to put 3 videos in a 2x2 grid you can and place the upper video in the center by horizontally stitching black picture with the same height as the center video but half the width, the video and the same black picture together horizontally and then stitch the lower two videos vertically. You can create black picture using ffmpeg using the following command:
 ```
 ffmpeg -f lavfi -i color=c=black:s=1280x720 -vframes 1 black.png
