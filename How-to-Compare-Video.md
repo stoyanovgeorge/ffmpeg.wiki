@@ -3,7 +3,7 @@
 ### FFMPEG Commands
 ___
 
-1. PSNR and SSIM<br>
+1. PSNR and SSIM<br /><br />
 Without saving the results in log file:
 ```
 ffmpeg -i distorted.mp4 -i reference.mp4 \
@@ -14,19 +14,20 @@ With saving the results in ssim.log and psnr.log files containing the results fo
 ffmpeg -i distorted.mp4 -i reference.mp4 \
        -lavfi "ssim=ssim.log;[0:v][1:v]psnr=psnr.log" -f null –
 ```
-2. PSNR only <br>
+2. PSNR only <br /><br />
 Without saving the results in a log file:
 ```
-ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  psnr -f null -`
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  psnr -f null -
 ```
 With saving the results in a log file: 
 ```
 ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  psnr=psnr.log -f null -
 ```
-3. SSIM only <br>
+3. SSIM only <br /><br />
+
 Without saving the results in a log file:
 ```
-ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  ssim -f null -`
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  ssim -f null -
 ```
 With saving the results in a log file: 
 ```
