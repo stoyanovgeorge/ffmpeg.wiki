@@ -41,3 +41,5 @@ ffmpeg -i black.png -i top_center.mp4 -i bottom_left.mp4 -i bottom_right.mp4 \
        -lavfi "[0:v][1:v][0:v]hstack=inputs=3[top];[2:v][3:v]hstack[bottom];[top][bottom]vstack" \
        -shortest 3_videos_2x2_grid.mp4
 ```
+### References:
+[FFmpeg Filtering Guide](https://trac.ffmpeg.org/wiki/FilteringGuide "FFMPEG Filtering Guide")
