@@ -4,9 +4,32 @@
 ___
 
 1. PSNR and SSIM<br>
-`ffmpeg -i encoded-video.mp4 -i reference-video.mp4 -lavfi "ssim;[0:v][1:v]psnr" -f null –`
+Without saving the results in log file:
+```
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi "ssim;[0:v][1:v]psnr" -f null –
+```
+With saving the results in ssim.log and psnr.log files containing the results for every frame:
+```
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi "ssim=ssim.log;[0:v][1:v]psnr=psnr.log" -f null –
+```
 2. PSNR only <br>
-`ffmpeg -i [Input] -i [Output] -lavfi  psnr="stats_file=psnr.log" -f null -`
+Without saving the results in a log file:
+```
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  psnr -f null -`
+```
+With saving the results in a log file: 
+```
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  psnr=psnr.log -f null -
+```
+3. SSIM only <br>
+Without saving the results in a log file:
+```
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  ssim -f null -`
+```
+With saving the results in a log file: 
+```
+ffmpeg -i distorted.mp4 -i reference.mp4 -lavfi  ssim=ssim.log -f null -
+```
 
 ### Netflix VMAF Installation
 ___
