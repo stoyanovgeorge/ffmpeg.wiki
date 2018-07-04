@@ -14,8 +14,9 @@
 10. [Bit Depth Change](https://github.com/stoyanovgeorge/ffmpeg/wiki/bit_depth "Bit Depth")
 11. [FFPROBE usage](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Use-FFPROBE "FFPROBE Examples")
 12. [Scrambled Channels](https://github.com/stoyanovgeorge/ffmpeg/wiki/Scrambled-Channels "How to deal with scrambled channels")
-13. [Still Image Conversion](https://github.com/stoyanovgeorge/ffmpeg/wiki/Still-Image-Conversion "How to convert Video into Still Images")
-14. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
+13. [How to Stitch Videos](https://github.com/stoyanovgeorge/ffmpeg/wiki/How-to-Stitch-Videos-Together "How to Horizontally or Vertically Stitch Videos together")
+14. [Still Image Conversion](https://github.com/stoyanovgeorge/ffmpeg/wiki/Still-Image-Conversion "How to convert Video into Still Images")
+15. [Additional Commands](https://github.com/stoyanovgeorge/ffmpeg/wiki/List-of-Additional-Commands-in-FFMPEG "Additional Commands")
 
 ### References:
 [Comparison of Video Codecs and Containers](http://download.das-werkstatt.com/pb/mthk/info/video/comparison_video_codecs_containers.html "Video Codecs Comparison")<br>
