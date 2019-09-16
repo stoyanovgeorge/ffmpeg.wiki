@@ -95,6 +95,13 @@ For example:
 
 The above command is showing me that there are three multicasts present on my `eno1` network interface: `224.0.0.1:1234`, `224.0.0.2:1234`, `224.0.0.3:1234` and the source IP addresses sending those multicasts in the network are: `10.0.0.1`, `10.0.0.2`, `10.0.0.3` all using source port 4000. 
 
+If you want to suppress the `tcpdump` statistics output, you can redirect the `STDERR` to `/dev/null` and this will leave only information about the present multicasts:
+
+    sudo tcpdump -c 1000 -q -nn -v -i eno1 udp and multicast and greater 1346 2>/dev/null | sort | uniq | grep '>'
+        10.0.0.1.4000 > 224.0.0.1.1234: UDP, length 1316
+        10.0.0.2.4000 > 224.0.0.2.1234: UDP, length 1316
+        10.0.0.3.4000 > 224.0.0.3.1234: UDP, length 1316
+
 ## MPEG-2 TS Multicasts Check
 
 ### FFPROBE MPEG-2 TS Stream Check
